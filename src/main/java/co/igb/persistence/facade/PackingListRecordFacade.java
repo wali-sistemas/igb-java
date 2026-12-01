@@ -12,7 +12,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 
 /**
- * @author dbotero
+ * @author jguisao
  */
 @Stateless
 public class PackingListRecordFacade {
@@ -56,9 +56,17 @@ public class PackingListRecordFacade {
 
     public List<Object[]> listOpenPackingRecords(String username, String companyName, boolean testing) {
         StringBuilder sb = new StringBuilder();
-        sb.append("select * from packing_list_record where status = 'open' and company_name = '");
+        sb.append("select cast(idpacking_list_record as int)as idpackinglistrecord,cast(idpacking_list as int)as idpackinglist, ");
+        sb.append(" cast(order_number as int)as ordernumber,cast(customer_id as varchar(45))as customerid, ");
+        sb.append(" cast(customer_name as varchar(100))as customername/*,cast(datetime_packed as date)as datepacked*/, ");
+        sb.append(" cast(idpacking_order as int)as idpackingorder,cast(item_code as varchar(20))as item_code, ");
+        sb.append(" cast(item_name as varchar(90))as itemname,cast(quantity as int)as qty,cast(bin_abs as int)as binabs, ");
+        sb.append(" cast(bin_code as varchar(45))as bincode,cast(box_number as int)as boxnumber,cast(status as varchar(10))as status, ");
+        sb.append(" cast(employee as varchar(45))as employee,cast(company_name as varchar(45))as companyname,cast(item_code_father as varchar(20))as itemcodefather ");
+        sb.append("from packing_list_record ");
+        sb.append("where status='open' and company_name='");
         sb.append(companyName);
-        sb.append("' and employee = '");
+        sb.append("' and employee='");
         sb.append(username);
         sb.append("' order by box_number");
         try {
@@ -89,7 +97,10 @@ public class PackingListRecordFacade {
 
     public List<Object[]> listRecordsRedplas(Integer idPackingOrder, String companyName, boolean testing, boolean openRecordsOnly) {
         StringBuilder sb = new StringBuilder();
-        sb.append("select 0 as '0',0 as '1',order_number,customer_id,'' as '4',cast(datetime_packed as date)as datePacked,idpacking_order,cast(item_code_father as varchar(20))as itemCodeFather,item_name,sum(quantity)as qty,bin_abs,bin_code,box_number,status,employee,company_name ");
+        sb.append("select cast(0 as int)as [0],cast(0 as int)as [1],cast(order_number as int)as orderNumber,cast(customer_id as varchar(45))as customerId,cast('' as varchar(1))as [4],cast(datetime_packed as date)as datePacked, ");
+        sb.append(" cast(idpacking_order as int)as idPackingOrder,cast(item_code_father as varchar(20))as itemCodeFather,cast(item_name as varchar(90))as itemName, ");
+        sb.append(" cast(sum(quantity)as int)as qty,cast(bin_abs as int)as binAbs,cast(bin_code as varchar(45))as binCode,cast(box_number as int)as boxNumber, ");
+        sb.append(" cast(status as varchar(10))as status,cast(employee as varchar(45))as employee,cast(company_name as varchar(45))as companyName ");
         sb.append("from packing_list_record ");
         sb.append("where idpacking_order=");
         sb.append(idPackingOrder);
