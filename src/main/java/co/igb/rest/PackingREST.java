@@ -523,7 +523,7 @@ public class PackingREST implements Serializable {
         Integer orderDocEntry = null;
         Integer orderNumber = (Integer) packingRecords.get(0)[2];
         String customerId = (String) packingRecords.get(0)[3];
-        String employee = (String) packingRecords.get(0)[14];
+        String employee = (String) packingRecords.get(0)[13];
         String commentOV = salesOrderFacade.getOrderComment(orderNumber, companyName, testing);
 
         if (commentOV != null) {
@@ -553,10 +553,10 @@ public class PackingREST implements Serializable {
         List<DeliveryDTO.DocumentLines.DocumentLine.DocumentLinesBinAllocations> binsList = new ArrayList<>();
         for (Object[] row : packingRecords) {
             DeliveryDTO.DocumentLines.DocumentLine line = new DeliveryDTO.DocumentLines.DocumentLine();
-            String itemCode = (String) row[7];
-            Integer quantity = (Integer) row[9];
-            Integer binAbs = (Integer) row[10];
-            String binCode = (String) row[11];
+            String itemCode = (String) row[6];
+            Integer quantity = (Integer) row[8];
+            Integer binAbs = (Integer) row[9];
+            String binCode = (String) row[10];
 
             try {
                 Long baseLineNum = salesOrderFacade.getLineNum(orderNumber, itemCode, companyName, testing);

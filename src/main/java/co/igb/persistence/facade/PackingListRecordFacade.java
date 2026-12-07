@@ -97,7 +97,7 @@ public class PackingListRecordFacade {
 
     public List<Object[]> listRecordsRedplas(Integer idPackingOrder, String companyName, boolean testing, boolean openRecordsOnly) {
         StringBuilder sb = new StringBuilder();
-        sb.append("select cast(0 as int)as [0],cast(0 as int)as [1],cast(order_number as int)as orderNumber,cast(customer_id as varchar(45))as customerId,cast('' as varchar(1))as [4],cast(datetime_packed as date)as datePacked, ");
+        sb.append("select cast(0 as int)as [0],cast(0 as int)as [1],cast(order_number as int)as orderNumber,cast(customer_id as varchar(45))as customerId,cast('' as varchar(1))as [4],");
         sb.append(" cast(idpacking_order as int)as idPackingOrder,cast(item_code_father as varchar(20))as itemCodeFather,cast(item_name as varchar(90))as itemName, ");
         sb.append(" cast(sum(quantity)as int)as qty,cast(bin_abs as int)as binAbs,cast(bin_code as varchar(45))as binCode,cast(box_number as int)as boxNumber, ");
         sb.append(" cast(status as varchar(10))as status,cast(employee as varchar(45))as employee,cast(company_name as varchar(45))as companyName ");
@@ -106,7 +106,7 @@ public class PackingListRecordFacade {
         sb.append(idPackingOrder);
         sb.append(" and status='open' and company_name='");
         sb.append(companyName);
-        sb.append("' group by order_number,customer_id,cast(datetime_packed as date),idpacking_order,item_code_father,item_name,bin_abs,bin_code,box_number,status,employee,company_name ");
+        sb.append("' group by order_number,customer_id,idpacking_order,item_code_father,item_name,bin_abs,bin_code,box_number,status,employee,company_name ");
         sb.append("order by itemCodeFather,bin_abs ");
         try {
             return persistenceConf.chooseSchema(companyName, testing, DB_TYPE_WALI).createNativeQuery(sb.toString()).getResultList();
